@@ -1,0 +1,26 @@
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Food {
+  id       Int     @id @default(autoincrement())
+  name     String
+  price    Float
+  image    String?
+  category String  @default("MAIN DISH") // เพิ่มบรรทัดนี้
+}
+
+model Order {
+  id        Int      @id @default(autoincrement())
+  items     String   // หรือ Json ถ้าคุณตั้งใน DB เป็น text/json
+  total     Float
+  customer  String?  // เพิ่มให้ตรงกับในรูป phpMyAdmin
+  createdAt DateTime @default(now())
+
+  @@map("order") // เพื่อให้ชื่อ table ใน DB เป็น "order" ตามรูป
+}

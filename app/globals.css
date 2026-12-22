@@ -1,0 +1,381 @@
+/* 🌙 RESET + BASE */
+body {
+  margin: 0;
+  background: #121212; /* ดำเข้มขึ้นนิดหน่อย */
+  color: #ffffff; /* ขาว */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ✨ CUSTOM MINIMAL SCROLLBAR (เพิ่มใหม่) */
+/* ปรับแต่งแถบเลื่อนให้ดูบางและเนียนไปกับพื้นหลัง */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ff6b00; /* เปลี่ยนเป็นสีส้ม */
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff8533; /* ส้มสว่างขึ้นเวลาเลื่อน */
+}
+
+/* 📦 LAYOUT */
+.container {
+  padding: 20px;
+  max-width: 420px;
+  margin: auto;
+  padding-bottom: 120px; /* เพิ่มระยะเว้นด้านล่างอีกนิด */
+}
+
+/* 🔝 NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 18px;
+  background: rgba(18, 18, 18, 0.8); /* ดำโปร่งแสง */
+  backdrop-filter: blur(10px); /* เอฟเฟกต์กระจกฝ้า */
+  border: 1px solid #333; /* ขอบเทาเข้ม */
+  border-radius: 16px;
+  margin-bottom: 24px;
+  position: sticky;
+  top: 10px;
+  z-index: 100;
+}
+
+/* 🧾 CARD (ปรับให้ดูคมชัดขึ้น) */
+.card {
+  background: #1e1e1e; /* เทาเข้มเกือบดำ */
+  padding: 18px;
+  margin: 10px 0;
+  border-radius: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #333;
+  transition: transform 0.2s ease, border-color 0.3s;
+}
+
+.card:hover {
+  border-color: #ff6b00; /* ขอบการ์ดเป็นสีส้มตอนโฮเวอร์ */
+}
+
+.card:active {
+  transform: scale(0.98); /* เอฟเฟกต์เวลากด */
+}
+
+/* 🔘 BUTTONS */
+.btn {
+  padding: 16px 20px;
+  background: #ff6b00; /* ปุ่มสีส้ม */
+  border: none;
+  color: white;
+  border-radius: 16px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 700;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(255, 107, 0, 0.2);
+}
+
+.btn:hover {
+  background: #e66000; /* ส้มเข้มขึ้นตอนโฮเวอร์ */
+  box-shadow: 0 8px 20px rgba(255, 107, 0, 0.4);
+}
+
+.btn-sticky {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 40px);
+  max-width: 380px;
+  z-index: 99;
+}
+
+/* 🏷️ CATEGORY DIVIDER */
+.category-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 45px 0 25px;
+  gap: 15px;
+}
+
+.category-divider span {
+  font-size: 14px;
+  font-weight: 800;
+  color: #ff6b00; /* เปลี่ยนสีข้อความเป็นสีส้ม */
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+.category-divider::before,
+.category-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(255, 107, 0, 0.5), transparent); /* เส้นแบ่งสีส้มไล่ระดับ */
+}
+
+/* 👉 ปุ่มเพิ่ม/บวก/ลบ (ปรับให้ดูมินิมอลตามรูป) */
+.food-card-btns {
+  display: flex;
+  align-items: center;
+  background: #2a2a2a;
+  padding: 4px;
+  border-radius: 12px;
+  gap: 8px;
+}
+
+.btn-sm {
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  font-size: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-sm:hover {
+  background: #444;
+  color: #ff6b00; /* ไอคอนบวกลบเปลี่ยนเป็นสีส้มตอนชี้ */
+}
+
+/* 🏷 TITLE */
+.title {
+  margin-bottom: 15px;
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+/* 🖼️ FIX รูปไม่ให้ล้น แต่ยังคงขนาดเดิม */
+.food-img-container {
+  max-width: 120px;   /* จำกัดไม่ให้ใหญ่เกิน */
+  max-height: 120px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.food-img {
+  width: 100%;
+  height: auto;       /* รักษาสัดส่วนเดิม */
+  object-fit: cover;
+  display: block;
+}
+
+/* 🔝 Navbar container */
+.navbar {
+  background: rgba(18, 18, 18, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.05);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  border-radius: 20px;
+  padding: 14px 20px;
+}
+
+/* 🍣 Menu text */
+.navbar a {
+  color: #ff6b00; /* สีส้ม */
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* 🛒 cart section */
+.navbar span {
+  background: #1f1f1f;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #333;
+}
+
+/* 🔥 hover effect */
+.navbar a:hover {
+  color: #ffffff;
+}
+
+.navbar span:hover {
+  background: #2a2a2a;
+}
+
+.nav-menu:hover {
+  transform: translateX(4px);
+}
+
+.nav-cart {
+  position: relative;
+}
+
+.cart-count {
+  background: #ff6b00; /* ป้ายบอกจำนวนในตะกร้าเป็นสีส้ม */
+  color: white;
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+@keyframes bounce {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.4); }
+  60% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+.bounce {
+  animation: bounce 0.4s ease;
+}
+
+/* 📦 จัด layout ให้ตรง */
+.food-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* 🖼️ รูป */
+.food-img-container {
+  width: 85px;
+  height: 85px;
+  flex-shrink: 0;
+}
+
+/* 📝 กล่องข้อความ */
+.food-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* 🏷️ ชื่อ */
+.food-name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* 💰 ราคา */
+.food-price {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #ff6b00; /* เปลี่ยนราคาเป็นสีส้มให้โดดเด่น */
+}
+
+/* 🛒 ปุ่ม */
+.food-action {
+  width: 70px; /* fix ระยะให้เท่ากันทุกอัน */
+  display: flex;
+  justify-content: flex-end;
+}
+/* =========================================
+   อัปเดตสไตล์ปุ่มใน FoodCard ให้เป็นมินิมอล 
+   ========================================= */
+
+/* 1. สไตล์ปุ่ม "เพิ่ม" สีขาวตอนแรก (ให้ดูเรียบๆ) */
+.add-btn {
+  background: white;
+  color: black;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.add-btn:hover {
+  background: #ff6b00; /* ชี้แล้วเปลี่ยนเป็นสีส้ม */
+  color: white;
+}
+
+/* 2. สไตล์กล่อง "stepper" (ปุ่มบวกลบทรงแคปซูล) */
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  background: #1f1f1f; /* พื้นหลังสีเทาเข้ม */
+  border: 1px solid #333; /* เส้นขอบบางๆ ให้ดูเนียนตา */
+  border-radius: 20px; /* ขอบมนเป็นรูปแคปซูล */
+  padding: 2px 6px;
+  gap: 8px;
+}
+
+/* 3. สไตล์ปุ่มเครื่องหมาย + และ - */
+.step-btn {
+  width: 28px;
+  height: 28px;
+  background: transparent;
+  border: none;
+  color: #888; /* สีเทาอ่อน ดูไม่ตะโกน */
+  border-radius: 50%;
+  font-size: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.step-btn:hover {
+  background: #333;
+  color: #ff6b00; /* ชี้แล้วเปลี่ยนเป็นสีส้ม */
+}
+
+/* 4. สไตล์ตัวเลขจำนวน (qty-num) */
+.qty-num {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  min-width: 16px;
+  text-align: center;
+}
+
+/* =========================================
+   อัปเดตสไตล์ปุ่ม "เพิ่ม" ให้มินิมอลและแคปซูลมากขึ้น
+   ========================================= */
+
+/* 1. สไตล์ปุ่ม "เพิ่ม" แบบแคปซูลมินิมอล (สีดำ-ส้ม) */
+.add-btn {
+  background: #1f1f1f; /* พื้นหลังสีเทาเข้ม */
+  color: #ff6b00; /* ตัวหนังสือสีส้ม */
+  border: 1px solid #ff6b00; /* เส้นขอบสีส้มบางๆ */
+  padding: 8px 16px; /* ปรับ padding ให้ดูสมดุล */
+  border-radius: 20px; /* ขอบมนเป็นรูปแคปซูล */
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: none; /* เอาเงาออกให้ดูคลีน */
+}
+
+/* 2. สไตล์เมื่อเอาเมาส์ไปชี้ (Hover) */
+.add-btn:hover {
+  background: #ff6b00; /* เปลี่ยนพื้นหลังเป็นสีส้ม */
+  color: white; /* เปลี่ยนตัวหนังสือเป็นสีขาว */
+  border-color: #ff6b00;
+}

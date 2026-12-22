@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE `food` ADD COLUMN `category` VARCHAR(191) NOT NULL DEFAULT 'MAIN DISH';
